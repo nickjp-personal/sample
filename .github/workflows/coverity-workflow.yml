@@ -1,12 +1,12 @@
 name: Coverity Scan
 on:
-  push:
-    branches:
-      - main
-      - master
-      - develop
-      - stage
-      - release
+#  push:
+#    branches:
+#      - main
+#      - master
+#      - develop
+#      - stage
+#      - release
   pull_request:
     branches:
       - main
@@ -28,6 +28,7 @@ jobs:
           coverity_url: ${{ vars.COVERITY_URL }}
           coverity_user: ${{ secrets.COVERITY_USER }}
           coverity_passphrase: ${{ secrets.COVERITY_PASSPHRASE }}
+          # Scan Options: Run analysis locally
           coverity_local: false
           coverity_waitForScan: true
           mark_build_status: failure
